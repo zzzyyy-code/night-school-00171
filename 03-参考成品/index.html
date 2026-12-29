@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晚间学社 · 社区夜校</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="views.css"><link rel="stylesheet" href="classroom.css">
+<header><div class="wrap"><h1>晚间学社</h1><p>下班以后，学一点喜欢的。</p>
+<button class="mobile" onclick="schedule()">我的课表 <b id="num">0</b></button></div></header><div class="recordNotice" role="status" hidden></div>
+<main class="wrap">
+<section><div class="filters"><h2>每周开课</h2>
+<label><select id="day" aria-label="星期"><option value="">全部星期</option><option>周三</option><option>周四</option><option>周五</option><option>周六</option></select></label>
+<label><select id="topic" aria-label="主题"><option value="">全部主题</option><option>生活</option><option>艺术</option><option>数字</option></select></label></div>
+<p class="how">先试听，报名后可进课堂、随时读讲义。</p><div id="list"></div></section>
+<aside id="plan" tabindex="-1" aria-label="我的课表"></aside></main>
+<footer class="wrap">晚间学社 · 社区夜校　<button onclick="confirmReset()">重置记录</button><span id="edition"></span></footer>
+<dialog id="modal" aria-label="课程操作"></dialog>
+<div id="message" role="status"></div>
+<script src="data.js"></script><script src="player.js"></script><script src="handouts.js"></script><script src="record.js"></script><script src="classroom.js"></script><script src="views.js"></script><script src="boot.js" data-entry="app"></script></html>
+
+
+

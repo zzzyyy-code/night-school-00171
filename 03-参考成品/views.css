@@ -1,0 +1,151 @@
+/* 周课表：大屏把上课钟点放在同一条纵线上 */
+.clockCol{display:none}
+@media(min-width:1120px){
+ .clockCol{display:flex;flex-direction:column;color:var(--muted);align-self:stretch;padding:12px 0;font:15px/1.3 Arial;align-items:center}
+ .clockCol b{font-size:19px;color:var(--ink)}
+ .clockCol:before{content:"";order:1;width:1px;background:#c4cbdc;flex:1;margin:6px 0}
+ .clockCol span{order:2}
+ .item{gap:19px}.cover{width:170px;border-radius:4px}
+ .desc .time{font-size:0}.desc .mins{margin:0;font-size:14px}
+ .desc .mins:before{content:"每次 "}
+ .title{font-size:22px}.meta{margin:5px 0 3px}
+ .group article{padding:19px 0}.group+.group{margin-top:16px}
+ .group .day{letter-spacing:.02em}
+}
+@media(min-width:901px){aside{scrollbar-width:thin;scrollbar-color:#bdc9e5 transparent}}
+@media(max-width:620px){
+ .cover{border-radius:4px}
+ .filters.pinned{box-shadow:0 1px 0 #dce1eb}
+}
+.spread{width:100%;max-width:none;height:100dvh;max-height:none;border-radius:0;margin:0;padding:0;background:#fcfcfa;overflow-y:auto;overscroll-behavior:contain}
+.bookNav{position:sticky;z-index:3;top:0;background:#182754;color:#fff}
+.bookNav>div,.learnPage,.coursePage{width:min(1060px,92%);margin:auto}
+.bookNav>div{height:68px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.bookNav strong{font: bold 27px/1.3 KaiTi,STKaiti,serif;letter-spacing:.09em}
+.bookNav button{display:flex;align-items:center;color:white;gap:8px;width:max-content;font-weight:400}
+.bookNav button:last-child{justify-self:end}
+.back span{color:#ffcd65;font-size:29px;line-height:1}
+.coursePage,.learnPage{display:grid;align-items:start;gap:30px 7%;padding:42px 0 70px}
+.coursePage{grid-template-columns:36% minmax(0,1fr);grid-template-rows:auto 1fr}
+.courseInfo{grid-row:1/3}
+.identity img{width:100%;display:block;aspect-ratio:1.65;object-fit:cover;border-radius:5px}
+.topic,.number{color:var(--muted);font-size:14px}.topic{margin-top:20px}
+.identity h2,.reading h2{font-size:32px;line-height:1.35;letter-spacing:.01em;margin:5px 0 11px}
+.period{font-weight:600;font-size:17px}
+.enrol{margin:18px 0;padding:14px 0;border-block:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.enrol small{display:block;color:var(--muted)}
+.enrol .primary,.enrol .quiet{min-width:115px}
+.intro,.reading p,.trialPanel p{line-height:1.85}
+.outcome{font-weight:600;margin-top:16px}
+.spread .alert{margin:0 0 18px}
+.spread .alert p{max-width:none}
+.spread .lesson{background:none;padding:0;margin:0;font-size:16px}
+.spread .lesson>strong{font-size:22px;line-height:1.5}
+.spread .lesson>p:first-of-type{margin-top:6px;color:#414f6b}
+.spread img#demo{max-width:none;max-height:246px;margin:18px auto;border-radius:5px;object-fit:contain}
+.spread .choices{gap:10px}
+.spread .choices button{min-width:76px;border-radius:5px}
+.spread #explain{min-height:0;padding:8px 0 8px 15px;margin-top:15px;border-left:4px solid #eeb850}
+.trialHint{font-size:13px;color:var(--muted);margin-top:6px}
+.outline h3,.practice h3{font-size:19px}
+.outline ol{padding:0;list-style:none;counter-reset:entry;margin:8px 0}
+.outline li{counter-increment:entry;display:flex;gap:17px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.outline li:before{content:counter(entry,decimal-leading-zero);color:var(--muted);font-family:Georgia,serif;font-size:17px}
+.outline em,.unit small{margin-left:auto;font-style:normal;font-size:13px;color:#236856}
+.learnPage{grid-template-columns:27% minmax(0,1fr);gap:8%}
+.syllabus{position:sticky;top:95px}
+.miniCover img{width:100%;max-height:158px;object-fit:cover;border-radius:4px}
+.miniCover h2{font-size:21px;margin:10px 0 4px}
+.miniCover p,.toInfo{font-size:14px;color:var(--muted)}
+.syllabus progress{margin:10px 0 18px}
+.unit{width:100%;display:flex;align-items:center;padding:13px 10px;color:var(--muted);font-weight:400;gap:12px;text-align:left}
+.unit span{font:17px Georgia,serif;min-width:19px;text-align:center}
+.unit[aria-current]{background:#e8eef9;color:var(--ink);box-shadow:inset 3px 0 #345495;font-weight:bold}
+.toInfo{margin-top:22px;color:var(--blue)}
+.reading{max-width:640px}
+.reading h2:focus{outline:none}
+.reading img#demo{max-height:220px}
+.practice{border-top:1px solid #cdd5e5;padding-top:18px;margin:23px 0}
+.practice p{font-size:16px;margin-top:6px}
+.turn{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 0}
+.turn button:disabled{color:#626e84}
+.turn .primary{padding:10px 24px}
+#readStatus{text-align:center;color:#236856;font-size:14px}
+.paperExample{margin:18px 0 28px;display:flex;gap:22px;align-items:center}
+.paperExample img{width:42%;border-radius:4px}
+@media(max-width:850px){
+ .bookNav>div,.learnPage,.coursePage{width:min(94%,620px)}
+ .coursePage,.learnPage{display:flex;flex-direction:column;gap:22px;padding:22px 0 45px}
+ .coursePage>section,.learnPage>section{width:100%}
+ .bookNav>div{height:55px}
+ .bookNav strong{font-size:21px}
+ .identity,.miniCover{display:flex;gap:15px;align-items:center}
+ .identity img,.miniCover img{width:30%;aspect-ratio:1.15;object-fit:cover}
+ .topic,.miniCover h2{margin:0}
+ .identity h2,.reading h2{font-size:23px;margin:3px 0 6px}
+ .period{font-size:14px}.period .mins{display:inline;margin-left:7px}
+ .enrol{padding:10px 0;margin:12px 0}
+ .intro,.outcome{font-size:14px}.outcome{margin-top:8px}
+ .spread .lesson{scroll-margin-top:68px;font-size:15px}
+ .spread .lesson>strong{font-size:19px}
+ .spread .lesson img#demo{max-height:195px;margin:12px auto}
+ .spread .choices button{min-width:0}
+ .syllabus{position:static}.miniCover img{width:64px;aspect-ratio:1.3}
+ .miniCover h2{font-size:18px}
+ .syllabus progress{margin:10px 0}
+ .unitList{display:grid;grid-template-columns:1fr 1fr;gap:2px 4px}
+ .unit{padding:7px 4px;font-size:14px;gap:4px}
+ .unit small{display:none}
+ .toInfo{margin:4px 0 0;padding:3px 0}
+ .practice{padding-top:12px;margin:14px 0}
+ .practice p{font-size:15px}
+}
+@media(max-width:500px){
+ .bookNav>div,.learnPage,.coursePage{width:calc(100% - 32px)}
+ .bookNav button{font-size:13px;gap:3px}
+ .bookNav strong{font-size:18px}
+ .identity{gap:10px}.identity h2{font-size:20px}
+ .period{font-size:13px}.topic{font-size:13px}
+ .period .mins{font-size:12px;white-space:nowrap}
+ .turn .primary{padding:9px 12px}
+ .spread .choices{gap:6px}
+ .spread .choices span{width:auto}
+ .spread .choices button{font-size:13px}
+ .spread .alert{margin-bottom:10px}
+ .reading .lesson p,.trialPanel .lesson p{line-height:1.6}
+ .learnPage{gap:16px}
+}
+@media(max-width:350px){.period .mins{display:block;margin:0}.unit{font-size:13px}.bookNav strong{font-size:16px}.bookNav button{font-size:12px}}
+@media(max-height:640px){.syllabus{position:static}}
+.cover{cursor:pointer}
+.spread .bookNav button:focus-visible{border-radius:2px;outline:2px solid #ffcd65;outline-offset:1px}
+.spread .back:focus:not(:focus-visible){outline:none}
+.reading .project{font-size:17px;color:var(--muted)}
+.notebook{background:#fbf5e7;padding:20px 24px 16px;margin:18px 0;border-top:3px solid #dbac51}
+.notebook label{font-weight:600}
+.notebook textarea{display:block;resize:vertical;box-sizing:border-box;width:100%;padding:0;margin:10px 0 12px;font:16px/32px "Microsoft YaHei",sans-serif;color:var(--ink);border:0;background:repeating-linear-gradient(transparent 0 31px,#ddd6c4 31px 32px)}
+.notebook small{color:var(--muted)}
+.reading h2,.miniCover h2,.identity h2,.unit,.choices button,.title{overflow-wrap:anywhere}
+@media(max-width:850px){
+ .turn{background:#fcfcfa;border-top:1px solid #ccd5e6;padding:8px 0}
+ .learnPage{padding-bottom:6px}
+ .reading{padding-bottom:env(safe-area-inset-bottom)}
+ .reading p,.intro,.spread .lesson p{text-wrap:pretty}
+ .notebook{padding:14px}
+ .reader{scroll-padding:62px 0 68px}
+}
+@media(min-width:851px){.reading .project{margin-bottom:26px}}
+
+@media(max-width:500px){
+ .learnPage{padding-top:12px;gap:10px}
+ .reader .unit{padding:5px 4px}
+ .reader .miniCover h2{font-size:16px}
+ .reader .toInfo{margin:0;padding:2px 0;font-size:13px}
+ .reader .number{display:none}
+ .reader .lesson img#demo{max-height:122px;margin:9px auto}
+ .reader .reading h2{font-size:21px}
+ .reader .practice{margin:10px 0;padding-top:8px}
+ .reader .practice h3{font-size:16px}
+ .reader .practice p{line-height:1.55;margin:2px 0}
+ .reader .lesson #explain{margin-top:8px;padding:4px 0 4px 10px}
+}
